@@ -1,0 +1,371 @@
+/* Reusable Home standards: theme surfaces, compact horizontal artwork cards,
+   one title row, restrained elevation. Deliberately scoped to Home/dialogs. */
+body.glow-redesign #content .gh-home,.gh-dialog{--gh-panel:var(--mr-panel,var(--theme-page-panel,var(--card-bg,#fff)));--gh-ink:var(--mr-ink,var(--theme-panel-text,var(--ink,#222)));--gh-line:var(--mr-line,var(--line,#aaa));--gh-accent:var(--mr-accent,var(--accent,#666));color:var(--gh-ink)}
+body.glow-redesign #content .gh-home{width:100%;min-width:0;padding:0;background:none!important;border:0!important;box-shadow:none!important}
+body.glow-redesign #content .gh-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 20px}
+body.glow-redesign #content .gh-heading h1{font-size:clamp(1.7rem,3vw,2.2rem)!important;line-height:1.15;margin:0 0 6px!important}
+body.glow-redesign #content .gh-heading p{margin:0!important;font-size:1rem!important;line-height:1.5}
+.gh-menu{position:relative;flex-shrink:0;z-index:5}.gh-menu summary{cursor:pointer;list-style:none}.gh-menu>div{position:absolute;right:0;top:calc(100% + 8px);width:235px;padding:8px;display:grid;gap:4px;border-radius:16px;border:1px solid var(--gh-line);background:var(--gh-panel);box-shadow:0 12px 35px #0003}
+body.glow-redesign #content .gh-menu button{width:100%;text-align:left;margin:0!important;padding:12px!important;border:0!important;background:var(--gh-panel)!important;color:var(--gh-ink)!important;box-shadow:none!important;font-size:.875rem!important}
+body.glow-redesign #content .gh-banner,.gh-dialog .gh-banner{height:200px;position:relative;margin:0 0 20px;overflow:hidden;border-radius:20px;background-color:var(--gh-panel);background-size:cover;background-position:var(--gh-position,center);background-repeat:no-repeat;display:flex;align-items:center;padding:24px;box-sizing:border-box}
+body.glow-redesign #content .gh-banner[hidden],.gh-dialog .gh-banner[hidden]{display:none!important}
+body.glow-redesign #content .gh-banner[data-size=Compact],.gh-dialog .gh-banner[data-size=Compact]{height:180px}
+body.glow-redesign #content .gh-banner[data-size=Large],.gh-dialog .gh-banner[data-size=Large]{height:260px}
+body.glow-redesign #content .gh-banner[data-corners=Square],.gh-dialog .gh-banner[data-corners=Square]{border-radius:0}
+body.glow-redesign #content .gh-banner[data-corners="Fully Rounded"],.gh-dialog .gh-banner[data-corners="Fully Rounded"]{border-radius:60px}
+.gh-welcome{max-width:540px;background:color-mix(in srgb,var(--gh-panel) 94%,transparent);color:var(--gh-ink);padding:18px 22px;border-radius:16px}
+body.glow-redesign #content .gh-welcome h2,.gh-dialog .gh-welcome h2{font-size:clamp(1.2rem,2vw,1.7rem)!important;line-height:1.3;margin:0 0 6px!important}.gh-welcome p{margin:0!important;line-height:1.5;font-size:.95rem!important}
+body.glow-redesign #content .gh-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+body.glow-redesign #content .gh-card{display:flex!important;align-items:center;gap:14px;min-width:0;min-height:124px;padding:12px!important;border-radius:18px!important;background:var(--gh-panel)!important;color:var(--gh-ink)!important;border:1px solid var(--gh-line)!important;box-shadow:0 3px 12px #0000000d;text-decoration:none!important;transition:transform .18s ease,box-shadow .18s ease;box-sizing:border-box}
+body.glow-redesign #content .gh-card>img{width:96px;height:96px;flex:0 0 96px;border-radius:13px;object-fit:contain;filter:none!important}
+body.glow-redesign #content .gh-card-copy{min-width:0;overflow-wrap:anywhere}
+body.glow-redesign #content .gh-card h3{font-size:1.05rem!important;line-height:1.3;margin:0 0 6px!important;color:inherit!important}
+body.glow-redesign #content .gh-card p{font-size:.875rem!important;line-height:1.4;margin:0!important;color:inherit!important}
+body.glow-redesign #content .gh-card small{display:block;font-size:.8125rem!important;line-height:1.4;margin-top:5px;color:inherit!important}
+body.glow-redesign #content .gh-grid[data-size=Compact] .gh-card{min-height:110px;gap:10px;padding:10px!important}
+body.glow-redesign #content .gh-grid[data-size=Compact] img{width:85px;height:85px;flex-basis:85px}
+body.glow-redesign #content .gh-grid[data-size=Large] .gh-card{min-height:142px}
+body.glow-redesign #content .gh-grid[data-size=Large] img{width:110px;height:110px;flex-basis:110px}
+body.glow-redesign #content .gh-grid[data-hover=true] .gh-card:hover{transform:translateY(-2px);box-shadow:0 8px 22px color-mix(in srgb,var(--gh-accent) 22%,transparent)}
+.gh-home :focus-visible,.gh-dialog :focus-visible{outline:3px solid var(--gh-accent)!important;outline-offset:3px}
+.gh-empty{text-align:center;padding:40px 20px;border:1px dashed var(--gh-line);border-radius:18px;background:var(--gh-panel)}
+body.glow-redesign .gh-dialog{width:min(720px,calc(100vw - 28px));max-height:85dvh;box-sizing:border-box;overflow:auto;padding:24px;border:1px solid var(--gh-line)!important;border-radius:20px;background:var(--gh-panel)!important;color:var(--gh-ink)!important}
+.gh-dialog::backdrop{background:#0007;backdrop-filter:blur(4px)}
+body.glow-redesign .gh-dialog :is(input,select,button){color:var(--gh-ink)!important;background:var(--gh-panel)!important;border:1px solid var(--gh-line)!important;font-size:.9rem!important;box-sizing:border-box;max-width:100%}
+.gh-dialog button{min-height:40px;padding:8px 12px;border-radius:10px;cursor:pointer}.gh-dialog button:disabled{opacity:.45;cursor:default}.gh-dialog>label{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:16px 0;font-size:1rem}.gh-dialog input:not([type=checkbox]),.gh-dialog select{padding:8px;min-width:0}.gh-dialog input[type=checkbox]{width:20px!important;height:20px!important;accent-color:var(--gh-accent)}
+.gh-dialog fieldset{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;border:1px solid var(--gh-line);border-radius:14px;margin:18px 0;padding:12px}.gh-dialog legend{padding:0 8px}.gh-option{display:flex!important;align-items:center;gap:10px;margin:0!important;font-size:.9rem}.gh-option span{flex:1}.gh-option img,.gh-order img{width:46px;height:46px;border-radius:10px;object-fit:contain}.gh-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.gh-order{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--gh-line)}.gh-order span{flex:1;min-width:0}.gh-order button{font-size:.8rem!important}.gh-art-preview{display:flex;gap:18px}.gh-art-preview img{width:120px;height:120px;border-radius:16px;object-fit:contain}.gh-status{font-size:.875rem;min-height:1.3em}
+@media(max-width:1250px){body.glow-redesign #content .gh-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){body.glow-redesign #content .gh-grid{grid-template-columns:minmax(0,1fr)}body.glow-redesign #content .gh-heading{align-items:flex-start;gap:8px}.gh-heading>div{min-width:0}.gh-dialog fieldset{grid-template-columns:1fr}.gh-dialog{padding:16px!important}.gh-order{flex-wrap:wrap}.gh-order span{flex-basis:50%}body.glow-redesign #content .gh-banner{padding:14px}.gh-welcome{padding:14px}}
+@media(prefers-reduced-motion:reduce){body.glow-redesign #content .gh-card{transition:none!important;transform:none!important}}
+
+/* Home customization only: framed previews, soft settings groups and compact actions. */
+body.glow-redesign dialog.gh-dialog{--gh-soft:color-mix(in srgb,var(--gh-ink) 4%,var(--gh-panel));--gh-selected:color-mix(in srgb,var(--gh-accent) 13%,var(--gh-panel));--gh-border:color-mix(in srgb,var(--gh-line) 55%,transparent);width:min(760px,calc(100vw - 28px));padding:0!important;border-radius:26px!important;box-shadow:0 24px 80px #0005;overflow:hidden;max-height:90dvh}
+body.glow-redesign dialog.gh-dialog[open]{display:flex;flex-direction:column}
+.gh-dialog .gh-dialog-header{padding:25px 28px 20px;background:linear-gradient(125deg,var(--gh-selected),var(--gh-panel) 70%);border-bottom:1px solid var(--gh-border);flex-shrink:0}
+.gh-dialog .gh-eyebrow{display:block;font-size:.7rem!important;font-weight:700;letter-spacing:.14em;line-height:1.5;margin-bottom:9px}
+body.glow-redesign .gh-dialog .gh-dialog-header h2{font-size:1.65rem!important;line-height:1.2;margin:0 0 8px!important;font-weight:650;letter-spacing:-.025em;color:var(--gh-ink)!important}
+.gh-dialog .gh-dialog-header p{font-size:.9rem;line-height:1.5;margin:0}
+.gh-dialog .gh-dialog-body{padding:22px 28px;overflow:auto;overscroll-behavior:contain;min-height:0;scrollbar-width:thin}
+.gh-dialog .gh-dialog-footer{margin:0;padding:16px 28px;justify-content:flex-end;align-items:center;border-top:1px solid var(--gh-border);background:var(--gh-panel);flex-shrink:0;gap:10px}
+body.glow-redesign .gh-dialog button{background:var(--gh-soft)!important;color:var(--gh-ink)!important;border:1px solid var(--gh-border)!important;border-radius:12px;box-shadow:none;min-height:40px;padding:9px 15px;font-weight:600;font-size:.875rem!important;transition:background .15s,border-color .15s,box-shadow .15s}
+body.glow-redesign .gh-dialog button:hover:not(:disabled){background:var(--gh-selected)!important;border-color:var(--gh-accent)!important}
+body.glow-redesign .gh-dialog .gh-dialog-footer>button:last-child{background:var(--gh-accent)!important;color:var(--mr-action-ink,var(--gh-ink))!important;border-color:var(--gh-accent)!important;padding-inline:22px;box-shadow:0 3px 12px color-mix(in srgb,var(--gh-accent) 20%,transparent)}
+body.glow-redesign .gh-dialog .gh-dialog-footer>button:first-child{background:transparent!important;border-color:transparent!important}
+.gh-dialog .gh-setting-group{padding:18px;margin:14px 0 0;border:1px solid var(--gh-border);border-radius:18px;background:var(--gh-soft)}
+body.glow-redesign .gh-dialog h3{font-size:1rem!important;line-height:1.35;margin:0 0 12px!important;font-weight:650;color:var(--gh-ink)!important}
+.gh-dialog .gh-group-note{font-size:.875rem;line-height:1.5;margin:0 0 14px}
+.gh-dialog .gh-field{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:14px 0 0;font-size:.9rem;line-height:1.4}
+.gh-dialog .gh-field:first-of-type{margin-top:0}.gh-dialog .gh-field-label{font-weight:550}
+.gh-dialog .gh-field-text{display:grid;grid-template-columns:1fr;gap:7px}.gh-dialog .gh-field-text input{width:100%}
+body.glow-redesign .gh-dialog :is(input:not([type=checkbox]):not([type=range]):not([type=file]),select){background:var(--gh-panel)!important;border:1px solid var(--gh-border)!important;border-radius:11px;padding:10px 12px;min-height:40px;box-shadow:none}
+body.glow-redesign .gh-dialog .gh-field-checkbox input{appearance:none!important;-webkit-appearance:none!important;width:38px!important;height:23px!important;border-radius:20px!important;border:1px solid var(--gh-border)!important;background:color-mix(in srgb,var(--gh-ink) 20%,var(--gh-panel))!important;position:relative;cursor:pointer;flex-shrink:0;margin:0!important;min-width:38px;min-height:23px;padding:0!important}
+.gh-dialog .gh-field-checkbox input:after{content:'';position:absolute;top:3px;left:3px;width:15px;height:15px;border-radius:50%;background:var(--gh-panel);box-shadow:0 1px 3px #0003;transition:transform .15s}
+body.glow-redesign .gh-dialog .gh-field-checkbox input:checked{background:var(--gh-accent)!important}.gh-dialog .gh-field-checkbox input:checked:after{transform:translateX(15px)}
+.gh-dialog .gh-field-select:has(.gh-segments){display:block}.gh-dialog .gh-segments{display:flex;gap:5px;padding:4px;background:var(--gh-panel);border:1px solid var(--gh-border);border-radius:13px;margin-top:8px}
+body.glow-redesign .gh-dialog .gh-segments button{flex:1;min-width:0;min-height:37px;padding:8px 6px;border-color:transparent!important;border-radius:9px;background:transparent!important;font-weight:500}
+body.glow-redesign .gh-dialog .gh-segments button[aria-pressed=true]{background:var(--gh-selected)!important;box-shadow:0 2px 6px #0000000d;border-color:var(--gh-border)!important;font-weight:700}
+.gh-dialog .gh-field-range{display:grid;grid-template-columns:auto minmax(100px,1fr);gap:18px}.gh-dialog input[type=range]{width:100%;accent-color:var(--gh-accent);min-height:28px;border:0!important;padding:0}
+.gh-dialog .gh-preview-frame{padding:14px;border:1px solid var(--gh-border);border-radius:20px;background:var(--gh-soft)}
+.gh-dialog .gh-preview-frame .gh-eyebrow{margin:0 0 10px 3px}
+body.glow-redesign .gh-dialog .gh-preview-frame .gh-banner{margin:0;height:155px;padding:15px;border:1px solid var(--gh-border)}
+body.glow-redesign .gh-dialog .gh-preview-frame .gh-banner[data-size=Compact]{height:130px}
+body.glow-redesign .gh-dialog .gh-preview-frame .gh-banner[data-size=Large]{height:180px}
+.gh-dialog .gh-preview-frame .gh-welcome{padding:13px 16px;max-width:90%}
+body.glow-redesign .gh-dialog .gh-preview-frame .gh-welcome h2{font-size:1.15rem!important}
+.gh-dialog .gh-preview-frame:has(.gh-banner[hidden]):after{content:'Banner hidden on Home';display:block;text-align:center;padding:20px;font-size:.875rem}
+.gh-dialog .gh-field-file{align-items:flex-start;display:grid;grid-template-columns:1fr}.gh-dialog input[type=file]{width:100%;font-size:.8rem!important;border:0!important;background:transparent!important;padding:0}
+.gh-dialog input[type=file]::file-selector-button{border:1px solid var(--gh-border);border-radius:10px;padding:9px 12px;margin-right:12px;color:var(--gh-ink);background:var(--gh-panel);font:inherit;cursor:pointer}
+.gh-dialog .gh-image-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.gh-dialog .gh-status:empty{display:none}.gh-dialog .gh-status{margin:10px 0 0}
+.gh-dialog .gh-selection-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px}.gh-dialog .gh-selection-bar .gh-status{margin:0;font-size:.85rem;font-weight:600;padding:8px 11px;border-radius:20px;background:var(--gh-selected)}.gh-dialog .gh-selection-bar .gh-actions{margin:0;gap:6px}
+body.glow-redesign .gh-dialog .gh-selection-bar button{padding:6px 10px;min-height:34px;background:transparent!important;font-size:.8rem!important}
+body.glow-redesign .gh-dialog .gh-choice-group{margin:0 0 22px;padding:0;border:0;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.gh-dialog .gh-choice-group legend{padding:0;margin-bottom:11px;font-size:.95rem;font-weight:650;letter-spacing:.015em}
+body.glow-redesign .gh-dialog .gh-option{padding:10px 12px;border:1px solid var(--gh-border);border-radius:15px;background:var(--gh-soft);cursor:pointer;transition:background .15s,border-color .15s;min-width:0;gap:10px}
+body.glow-redesign .gh-dialog .gh-option.is-selected{background:var(--gh-selected);border-color:color-mix(in srgb,var(--gh-accent) 70%,var(--gh-border));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gh-accent) 12%,transparent)}
+.gh-dialog .gh-option:hover{border-color:var(--gh-accent)!important}.gh-dialog .gh-option span{font-size:.875rem;font-weight:550;line-height:1.3;min-width:0}.gh-dialog .gh-option img{width:46px;height:46px;flex-shrink:0}.gh-dialog .gh-option input{flex-shrink:0;cursor:pointer}
+.gh-dialog .gh-order-list{display:grid;gap:9px;margin:14px 0 18px}
+body.glow-redesign .gh-dialog .gh-order{padding:9px 12px;gap:12px;border:1px solid var(--gh-border);border-radius:16px;background:var(--gh-soft);flex-wrap:nowrap;cursor:grab;transition:background .15s,border-color .15s}
+.gh-dialog .gh-order:hover{background:var(--gh-selected);border-color:var(--gh-accent)}.gh-dialog .gh-order:active{cursor:grabbing}.gh-dialog .gh-order .gh-drag-grip{flex:0 0 13px;font-size:22px;line-height:1;opacity:.65}.gh-dialog .gh-order img{width:48px;height:48px;flex-shrink:0}.gh-dialog .gh-order-name{font-weight:550;font-size:.95rem;line-height:1.3}.gh-dialog .gh-move-controls{display:flex;gap:5px;flex-shrink:0}
+body.glow-redesign .gh-dialog .gh-move{width:32px;min-height:32px;height:32px;padding:0;font-size:1.3rem!important;line-height:1;border-radius:9px;background:var(--gh-panel)!important;display:grid;place-items:center}.gh-dialog .gh-move:disabled{opacity:.3}
+body.glow-redesign dialog.gh-reset-dialog{width:min(510px,calc(100vw - 28px))}.gh-dialog .gh-reset-note{padding:6px 0 18px}.gh-dialog .gh-reset-note p,.gh-dialog .gh-preserve-note p{font-size:.9rem;line-height:1.6;margin:0}.gh-dialog .gh-preserve-note{padding:16px 18px;background:var(--gh-selected);border:1px solid var(--gh-border);border-radius:16px}.gh-dialog .gh-preserve-note strong{display:block;font-size:.9rem;margin-bottom:5px}
+@media(max-width:620px){.gh-dialog .gh-dialog-header{padding:20px}.gh-dialog .gh-dialog-body{padding:18px}.gh-dialog .gh-dialog-footer{padding:14px 18px}body.glow-redesign .gh-dialog .gh-dialog-header h2{font-size:1.4rem!important}body.glow-redesign .gh-dialog .gh-choice-group{grid-template-columns:1fr}.gh-dialog .gh-order .gh-order-name{flex:1;font-size:.875rem}.gh-dialog .gh-order{gap:8px!important}.gh-dialog .gh-setting-group{padding:14px}.gh-dialog .gh-field-range{grid-template-columns:1fr;gap:6px}.gh-dialog .gh-dialog-footer button{flex:1}.gh-dialog .gh-segments button{font-size:.8rem!important}.gh-dialog .gh-order .gh-drag-grip{flex-basis:10px}}
+@media(prefers-reduced-motion:reduce){.gh-dialog *{transition:none!important}}
+body.glow-redesign .gh-dialog .gh-option input[type=checkbox]{appearance:none!important;-webkit-appearance:none!important;position:relative;width:21px!important;height:21px!important;min-width:21px;min-height:21px;border-radius:7px!important;border:1px solid var(--gh-line)!important;background:var(--gh-panel)!important;margin:0!important;padding:0!important}
+body.glow-redesign .gh-dialog .gh-option input[type=checkbox]:checked{background:var(--gh-accent)!important;border-color:var(--gh-accent)!important}
+.gh-dialog .gh-option input[type=checkbox]:checked:after{content:'';position:absolute;left:6px;top:3px;width:5px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+body.glow-redesign dialog.gh-dialog .gh-field-checkbox input[type=checkbox]{min-width:38px!important;max-width:38px!important;inline-size:38px!important;flex:0 0 38px!important}
+
+/* Keep existing banner/photo settings; place customization after all cards. */
+body.glow-redesign #content .gh-heading{justify-content:flex-end;margin:24px 0 0}
+.gh-heading .gh-menu>div{max-width:calc(100vw - 48px)}
+/* Keep the sidebar/profile in place and fill the header's existing row. */
+html body.glow-redesign #appMobileHeader#appMobileHeader{border:0!important;border-radius:0!important;margin-top:0!important;margin-bottom:0!important;outline:0!important;box-sizing:border-box;background-clip:border-box!important}
+html body.glow-redesign #appMobileHeader#appMobileHeader::before{inset:0!important;border-radius:0!important}
+/* Shell theme borders otherwise default to medium (3px), creating an outer gap. */
+html body.glow-redesign:is(body,#headerFlush):is(body,#shellFlush):is(body,#edgeFlush){border-width:0!important}
+/* Join the shell surfaces without moving the profile area. */
+html body.glow-redesign>aside:is(aside,#joinedSidebar){border-right-width:0!important;border-top-width:0!important;border-radius:0!important;outline:0!important}
+html body.glow-redesign #appMobileHeader#appMobileHeader{max-width:none!important;right:0!important;border-left-width:0!important;border-right-width:0!important}
+
+/* Home artwork stays behind the live links, including longer custom layouts.
+   Layered priorities isolate the cut edges from global card surface overrides. */
+@layer aurora {
+  body > main:has(#content .gh-palace) { padding:0!important }
+  #content:has(.gh-palace) { max-width:none!important }
+  .gh-gems { container-type:inline-size }
+  .gh-palace {
+    container-type:inline-size;
+    isolation:isolate;
+    display:flow-root;
+    min-height:100dvh;
+    background:#97bcf2!important;
+  }
+  .gh-palace::before {
+    content:"";
+    display:block;
+    position:sticky;
+    top:0;
+    height:100dvh;
+    margin-bottom:-100dvh;
+    z-index:-1;
+    background:url(assets/aurora-palace/palace.png) center/100% 100% no-repeat;
+  }
+  .gh-palace:not(.gh-gems) .gh-grid { padding:6cqw }
+  .gh-gems .gh-grid {
+    --columns:4;
+    --span:min(75cqw,max(580px,101dvh));
+    display:flex!important;
+    flex-wrap:wrap;
+    justify-content:center;
+    width:var(--span);
+    gap:1.4dvh 0!important;
+    margin:35dvh auto 0!important;
+  }
+  .gh-gems .gh-banner:not([hidden]) + .gh-grid { margin-top:4dvh!important }
+  .gh-gems .gh-grid[data-size=Compact] { --span:min(68cqw,max(540px,87dvh)) }
+  .gh-gems .gh-grid[data-size=Large] { --span:min(84cqw,max(620px,116dvh)) }
+  .gh-gems .gh-card {
+    width:calc(100% / var(--columns))!important;
+    min-height:0!important;
+    aspect-ratio:1.25;
+    flex-direction:column;
+    justify-content:center;
+    gap:3%!important;
+    padding:0 2%!important;
+    background:transparent url(assets/aurora-palace/crystal.png) center/100% 100% no-repeat!important;
+    border:0!important;
+    border-radius:0!important;
+    box-shadow:none!important;
+    text-align:center;
+    filter:drop-shadow(0 7px 5px #172c784a);
+    transition:transform .2s,filter .2s;
+  }
+  .gh-gems .gh-card > img {
+    flex:0 0 auto!important;
+    width:42%!important;
+    height:auto!important;
+    aspect-ratio:1;
+    max-height:43%;
+  }
+  .gh-gems .gh-card .gh-silver, .gh-dialog .gh-silver {
+    border-radius:0!important;
+    filter:drop-shadow(0 2px 1px #102b70) drop-shadow(0 2px 5px #264794)!important;
+  }
+  .gh-gems .gh-card-copy > * {
+    color:#08174c!important;
+    -webkit-text-fill-color:#08174c!important;
+    text-shadow:0 1px 2px white,0 0 6px white!important;
+    margin:0!important;
+  }
+  .gh-gems .gh-card h3 {
+    font:650 clamp(15px,min(1.65cqw,2.45dvh),26px)/1.1 system-ui,sans-serif!important;
+    letter-spacing:-.035em;
+  }
+  .gh-gems .gh-detailed .gh-card { padding-block:4%!important; gap:4px!important }
+  .gh-gems .gh-detailed .gh-card img { width:27%!important }
+  .gh-gems .gh-detailed h3 { font-size:1rem!important }
+  .gh-home { position:relative }
+  .gh-home .gh-heading {
+    position:absolute;
+    top:20px;
+    right:20px;
+    margin:0!important;
+    z-index:5;
+  }
+  .gh-menu summary {
+    display:grid;
+    place-items:center;
+    width:64px;
+    height:64px;
+    padding:0!important;
+    border:0!important;
+    background:none!important;
+    box-shadow:none!important;
+  }
+  .gh-menu summary::-webkit-details-marker { display:none }
+  .gh-menu summary::before {
+    content:"";
+    width:63px;
+    height:63px;
+    background:url(assets/aurora-palace/diamond.svg) center/contain no-repeat;
+    filter:drop-shadow(0 2px 2px #172c80) drop-shadow(0 0 4px #f1f6ff) drop-shadow(0 0 9px #ab82ff);
+    transition:transform .2s,filter .2s;
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    .gh-menu summary::after {
+      content:"";
+      position:absolute;
+      top:12px;
+      left:75%;
+      width:32px;
+      height:32px;
+      pointer-events:none;
+      background:white;
+      clip-path:polygon(50% 0,56% 43%,100% 50%,56% 57%,50% 100%,44% 57%,0 50%,44% 43%);
+      animation:gh-jewel-glint 6s ease-in-out infinite;
+    }
+  }
+  @keyframes gh-jewel-glint {
+    0%, 90%, 100% { opacity:0; transform:translate(-50%,-50%) scale(.3) }
+    94% { opacity:1; transform:translate(-50%,-50%) scale(1) }
+  }
+  .gh-menu summary:focus-visible {
+    --accent:#d6f4ff;
+    --gd-focus:#d6f4ff;
+    outline:2px solid #d6f4ff!important;
+    outline-offset:2px;
+    box-shadow:0 0 0 5px #35579f!important;
+  }
+  .gh-menu summary:is(:hover,:focus-visible)::before {
+    transform:scale(1.1);
+    filter:brightness(1.15) drop-shadow(0 2px 2px #354897) drop-shadow(0 0 7px white);
+  }
+  .gh-tip {
+    position:absolute;
+    right:100%;
+    top:50%;
+    transform:translateY(-50%);
+    white-space:nowrap;
+    visibility:hidden;
+    color:#10245c!important;
+    background:linear-gradient(white,#dcecff);
+    padding:7px 12px;
+    border-radius:10px;
+    box-shadow:0 3px 12px #15317144;
+    font-size:.875rem;
+  }
+  .gh-menu:not([open]) summary:is(:hover,:focus-visible) .gh-tip { visibility:visible }
+  @media (prefers-reduced-motion:reduce) {
+    .gh-menu summary::before { transition:none; transform:none!important }
+  }
+  .gh-gems [data-hover=true] .gh-card:hover { filter:brightness(1.08) drop-shadow(0 0 9px white) }
+  .gh-gems .gh-card:focus-visible { outline:3px solid #163471!important }
+  @container (max-width:850px) {
+    .gh-gems .gh-grid[data-size] { --columns:3; --span:91cqw }
+  }
+  @container (max-width:590px) {
+    .gh-gems .gh-grid[data-size] { --columns:2; --span:min(92cqw,max(280px,35dvh)); margin-top:17dvh!important; gap:0!important }
+    .gh-gems .gh-card { padding-inline:4%!important }
+  }
+  .gh-home .gh-menu>div { max-height:75dvh; overflow-y:auto }
+  @media (max-width:590px) {
+    .gh-palace::before { background-size:auto 100% }
+    .gh-home .gh-menu>div { max-width:72vw }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    .gh-gems .gh-card { transition:none!important }
+  }
+}
+
+@layer aurora {
+  .gh-home {
+    --fairy-width:clamp(190px,35dvh,410px);
+    padding-bottom:calc(var(--fairy-width) + 14px)!important;
+    box-sizing:border-box;
+  }
+  .gh-fairy {
+    position:absolute;
+    bottom:14px;
+    left:0;
+    width:var(--fairy-width);
+    pointer-events:none;
+  }
+  .gh-fairy img {
+    display:block;
+    width:100%;
+    filter:drop-shadow(0 0 6px #ffe5f6bd);
+  }
+  .gh-fairy > button {
+    display:block!important;
+    pointer-events:auto;
+    cursor:pointer;
+    width:100%!important;
+    padding:0!important;
+    margin:0!important;
+    border:0!important;
+    background:none!important;
+    box-shadow:none!important;
+    --gd-focus:#375594;
+    --accent:#375594;
+  }
+  .gh-fairy > button:is(:hover,:focus-visible) img {
+    filter:drop-shadow(0 0 8px #ffd2f4) brightness(1.06);
+  }
+  .gh-fairy-nav {
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    scrollbar-width:thin;
+    pointer-events:auto;
+    position:fixed;
+    inset:auto;
+    margin:0;
+    width:min(218px,76vw);
+    max-height:min(65dvh,490px);
+    padding:12px;
+    box-sizing:border-box;
+    border-radius:25px;
+    border:2px solid #fff9ff;
+    background:linear-gradient(135deg,#fff4fbf5,#dfdfffed,#ffdeefef);
+    box-shadow:0 0 0 2px #c58cae,0 6px 25px #47235555,inset 0 0 9px white;
+    backdrop-filter:blur(14px);
+  }
+  .gh-fairy-nav:popover-open {display:grid!important;grid-template-columns:1fr;gap:5px}
+  .gh-fairy-nav :is(button,summary) {
+    display:block!important;
+    list-style:none;
+    box-sizing:border-box;
+    width:100%!important;
+    margin:0!important;
+    padding:7px 5px!important;
+    text-align:center;
+    font:italic 600 17px/1.2 Georgia,serif!important;
+    color:#311642!important;
+    border-radius:22px!important;
+    border:1px solid #cd9dc0!important;
+    background:linear-gradient(165deg,#fff,#ffd4ec 40%,#dee7ff 72%,#ffdaed)!important;
+    box-shadow:inset 0 1px 4px white,0 2px 3px #55305f25!important;
+    cursor:pointer;
+  }
+  .gh-fairy-nav details>div {display:grid;gap:4px;padding:5px 8px 0}
+  .gh-fairy-nav details button {font-size:15px!important;background:#fffaff!important}
+  .gh-fairy-nav :is(button,summary):hover,.gh-fairy-nav details[open] summary {filter:brightness(1.07)}
+  @media(prefers-reduced-motion:no-preference){
+    .gh-fairy-nav:popover-open { animation:gh-unfold .25s ease-out }
+  }
+  @keyframes gh-unfold {from{opacity:0;transform:scale(.05)}}
+  /* Use the left margin alongside the tiles when there is room. */
+  @container (width > 850px) {
+    .gh-gems .gh-fairy { width:min(var(--fairy-width),26cqw) }
+    .gh-gems .gh-grid {
+      max-width:72cqw;
+      margin-left:max(min(var(--fairy-width),26cqw), (100cqw - var(--span)) / 2)!important;
+    }
+  }
+  .gh-gems:has(.gh-card) {
+    padding-bottom:0!important;
+  }
+  @container (width <= 850px) {
+    .gh-gems .gh-fairy { width:min(220px,65cqw) }
+    .gh-gems .gh-grid { margin-bottom:calc(min(220px,65cqw) + 14px)!important }
+  }
+}

@@ -1,0 +1,187 @@
+/* Loaded after the protected Planner and Finance layers. Shared defaults target
+   standard components, leaving custom canvases, boards and compact grids alone. */
+:root {
+  --gd-page:22px;
+  --gd-panel:18px;
+  --gd-gap:16px;
+  --gd-cell:10px;
+  --gd-action:8px 14px;
+  --gd-menu:10px;
+  --gd-control-gap:8px;
+  --gd-popup:22px;
+  --gd-field:10px;
+  --gd-radius:12px;
+  --gd-title:23px;
+  --gd-section:19px;
+  --gd-heading:16px;
+  --gd-body:15px;
+  --gd-meta:13px;
+  --gd-focus:var(--theme-active-start,#8460bd);
+}
+@layer glowdash-ui {
+  [data-ink-edge=light]{--gd-edge:#fff}
+  [data-ink-edge=dark]{--gd-edge:#13101e}
+  [data-ink-edge]{
+    text-shadow:1px 0 1px var(--gd-edge),-1px 0 1px var(--gd-edge),0 1px 1px var(--gd-edge),0 -1px 1px var(--gd-edge)!important;
+  }
+  #appPageTitle{font:700 var(--gd-title)/1.2 system-ui,sans-serif!important;overflow-wrap:anywhere!important}
+  :is(#content,dialog):not(.coastal-finance,.wb-finance-popup) {
+    font-size:var(--gd-body)!important;
+    line-height:1.45!important;
+  }
+  #content:not(.coastal-finance)>.mr-panel,dialog.mr-dialog form{gap:var(--gd-gap)!important}
+  #content:not(.coastal-finance)>.card:not(.gd-layout-item,.mr-canvas){padding:var(--gd-panel)!important}
+  :is(.mr-heading,dialog,.card)>h2:not(.gh-title){font-size:var(--gd-section)!important;font-weight:600!important;line-height:1.3!important}
+  :is(.mr-panel,.card,dialog)>h3{font-size:var(--gd-heading)!important;font-weight:600!important}
+  :is(.mr-copy,.mr-row,.mr-panel,dialog) small,.mr-description,.mr-empty{font-size:var(--gd-meta)!important;line-height:1.45!important}
+  .mr-empty{padding:var(--gd-cell)!important;margin:0!important}
+  #content:not(.coastal-finance) table:not([class*=cal]) :is(td,th){padding:var(--gd-cell)!important}
+  :is(.mr-line,.mr-heading,.mr-fields,dialog form) {gap:var(--gd-control-gap)!important}
+  :is(#content,dialog):not(.coastal-finance,.wb-finance-popup) :is(button.primary,button.secondary,button[type=submit],button[data-ui-action],.mr-menu-items button,.gh-menu button):not(:where(.pl-calendar *, .pl-glass *, .gh-card, .mr-month *, .mr-year *, [role=grid] *, .ts-preview *, .icon-button, [class*=toggle], [class*=close], [class*=icon])) {
+    font:600 14px/1.3 system-ui,sans-serif!important;
+    padding:var(--gd-action)!important;
+    min-height:36px!important;
+    border-radius:var(--gd-radius)!important;
+    border-color:color-mix(in srgb,currentColor 18%,transparent)!important;
+    vertical-align:middle!important;
+  }
+  :is(button.primary,button.secondary,button[data-ui-action])>svg:only-child{width:18px!important;height:18px!important;vertical-align:middle!important}
+  [data-ui-action=delete]:not(.coastal-finance *,.wb-finance-popup *){background:#ffe3e8!important;color:#8c1430!important}
+  button:enabled:hover:not(.coastal-finance *, .pl-glass *){filter:brightness(1.06)!important}
+  button:enabled:active:not(.coastal-finance *){filter:brightness(.94)!important}
+  button:disabled{cursor:not-allowed!important;opacity:.6!important}
+  :is(a,button,input,textarea,select,summary,[tabindex]):focus-visible{outline:3px solid var(--gd-focus)!important;outline-offset:2px!important}
+  :is(.mr-fields,dialog form,.mr-panel,.pl-notes,.pl-projects) :is(input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=hidden],[type=file]),textarea,select):not(.wb-finance-popup *,.pl-glass *,.coastal-date-field *) {
+    padding:var(--gd-field)!important;
+    border-radius:var(--gd-radius)!important;
+    border:1px solid color-mix(in srgb,currentColor 28%,transparent)!important;
+    max-width:100%!important;
+    min-width:0!important;
+    line-height:1.4!important;
+    font-size:14px!important;
+  }
+  :is(input,textarea)::placeholder{color:currentColor!important;opacity:.76!important}
+  input:is([type=checkbox],[type=radio]){accent-color:var(--gd-focus)!important;vertical-align:middle!important}
+  :is(.mr-menu-items,.pl-actions,.cf-row-menu-items,.finance-add-options,.gh-menu>div){
+    padding:var(--gd-menu)!important;border-radius:var(--gd-radius)!important;
+    box-sizing:border-box!important;z-index:10000!important;
+  }
+  :is(.mr-menu-items,.pl-actions,.gh-menu>div) button{text-align:left!important;white-space:normal!important}
+  :is(.mr-menu,.bre-task-menu)>summary{padding:4px 8px!important;line-height:1.35!important;border-radius:9px!important;cursor:pointer!important}
+  dialog:not(.wb-finance-popup,.ts-dialog,.gh-dialog,[class*=fullscreen]){
+    padding:var(--gd-popup)!important;border-radius:18px!important;
+    max-height:92dvh!important;max-width:calc(100vw - 24px)!important;
+    overflow:auto!important;box-sizing:border-box!important;
+    border:1px solid color-mix(in srgb,currentColor 18%,transparent)!important;
+  }
+  dialog .gd-dismiss{float:right!important;margin:0 0 6px 8px!important;min-width:34px!important;min-height:34px!important;border-radius:50%!important;font-size:19px!important;padding:2px!important}
+  :is(.home-journal-sparkles,.midnight-ornaments,.midnight-sparkle-band,.journal-magic-layer,.tfy-little-sparkle),
+  :is(.home-journal-sparkles,.midnight-ornaments,.midnight-sparkle-band,.journal-magic-layer) *{pointer-events:none!important;z-index:0!important}
+  @media(min-width:961px){body:not(.app-mobile)>main{padding-inline:var(--gd-page)!important}}
+  #content{position:relative!important;z-index:1!important}
+  @media(prefers-reduced-motion:reduce){
+    :is(.journal-magic-layer,.tfy-little-sparkle,.midnight-ornaments,.midnight-sparkle-band),:is(.journal-magic-layer,.midnight-ornaments,.midnight-sparkle-band) *{animation:none!important;transition:none!important}
+  }
+  @media(max-width:760px){
+    :root{--gd-page:12px;--gd-panel:12px;--gd-gap:12px;--gd-cell:7px;--gd-action:7px 10px;--gd-field:8px;--gd-popup:14px;--gd-title:18px;--gd-body:14px;--gd-section:17px;--gd-meta:12px}
+  }
+}
+
+/* Reflect uses the dashboard header and sidebar. My Glow retains the Blog route. */
+@layer reflect-navigation {
+ body:is([data-glow-page="Journal"],[data-glow-page="Bible"],[data-glow-page="Blog"],
+         [data-glow-page="Brain Dump"],[data-glow-page="Habit Tracker"]) {
+  --reflect-desk:#f4e7e1 url(assets/reflect-desk.png) 0 0 / 840px auto repeat fixed;
+  --reflect-ink:#102653;
+  --reflect-berry:linear-gradient(#f78aba,#bd185e 52%,#991045);
+  --reflect-pearl:linear-gradient(145deg,#fffaff,#c9e5ff 36%,#fff8fc 67%,#ffd6e9);
+  --reflect-plaid:repeating-linear-gradient(90deg,#1c478b33 0 8px,transparent 8px 13px,#18539855 13px 15px,transparent 15px 42px,#e4428840 42px 49px,transparent 49px 54px,#da377a58 54px 56px,transparent 56px 88px),
+    repeating-linear-gradient(0deg,#1c478b33 0 8px,transparent 8px 13px,#18539855 13px 15px,transparent 15px 42px,#e4428840 42px 49px,transparent 49px 54px,#da377a58 54px 56px,transparent 56px 88px);
+  &, & > main {background:var(--reflect-desk)!important}
+  & > aside #nav :is(button,summary){margin-block:4px!important}
+  &.rail-closed > aside #mobileCurrentPage {display:none!important}
+  & > #appMobileHeader {
+   background:var(--reflect-desk)!important;
+   box-shadow:0 2px 8px #122b5855!important;
+   & :is(.app-home-logo,#appSettingsButton){display:none!important}
+   &, & * {color:var(--reflect-ink)!important;text-shadow:0 1px 2px white!important}
+  }
+ }
+ /* Blog already has its own masthead. The sidebar still provides Sync. */
+ body[data-glow-page="Blog"] > #appMobileHeader {display:none!important}
+ body[data-glow-page="Blog"] > main {margin-top:0!important}
+}
+
+/* Pearlescent Glass. Theme Studio controls the shell, buttons and accents independently. */
+:root {
+ --gd-pearl-glass:
+  linear-gradient(128deg,transparent 18%,#ffffff75 28%,transparent 39%,#fff8fc55 68%,transparent 78%),
+  radial-gradient(ellipse at 0% 12%,#ffdae9ad,transparent 40%),
+  radial-gradient(ellipse at 100% 36%,#c4e6ffad,transparent 43%),
+  radial-gradient(ellipse at 5% 78%,#d9ccff91,transparent 41%),
+  linear-gradient(152deg,#fffefaee,#eef5ffed 38%,#fff6f1ef 70%,#f5e8f7ed);
+}
+@layer sidebar-material {
+ body>aside :focus-visible{outline:3px solid #3957a0!important;outline-offset:-3px!important}
+ body[data-pearl-sidebar]>aside{
+  --pearl-edge:inset 0 1px 1px #fff,inset 0 -1px 1px #a2aec462,0 2px 5px #38467320;
+  --pearl-button:linear-gradient(159deg,#ffffffed,#ffffff91 44%,#e2effed9 88%,#f4eaffc9);
+  background:var(--gd-pearl-glass)!important;
+  backdrop-filter:blur(19px) saturate(110%)!important;
+  box-shadow:inset -1px 0 #aab5c6,inset -3px 0 #ffffffbd,3px 0 14px #2d39531a!important;
+  color:#233355!important;
+  &::before{background:none!important}
+  & :is(.approved-brand,.approved-brand *, .approved-search){color:#233355!important;text-shadow:none!important}
+  & .dashboard-profile-avatar{border-radius:50%!important;box-shadow:0 0 0 2px white,0 0 0 3px #aab5c6,0 4px 12px #38467330!important}
+  & .approved-search{background:#ffffffb8!important;border-color:#aebad2!important;box-shadow:inset 0 1px 4px #48557222!important}
+  & .approved-search::placeholder{color:#475571!important}
+ }
+ body[data-pearl-sidebar]>aside #nav summary,
+ body[data-pearl-sidebar]:not([data-sidebar-buttons])>aside :is(#nav button,.dashboard-utility-bar button,.mobile-nav-toggle){
+  background:var(--pearl-button)!important;border-color:#aeb9d0!important;
+  color:#233355!important;box-shadow:var(--pearl-edge)!important;text-shadow:none!important;
+  & *{color:inherit!important;text-shadow:none!important}
+  &:hover{background:linear-gradient(135deg,#fff,#e3e4ff)!important}
+ }
+
+}
+
+/* Keep the legacy header mount available to appearance and status integrations. */
+@layer sidebar-material {
+ body.glow-redesign{margin-top:0!important;padding-top:0!important}
+ body.glow-redesign>aside{top:0!important;margin-top:0!important}
+ body>aside .approved-brand{order:-3!important}
+ body>aside .approved-search{order:-1!important}
+ body>aside .dashboard-profile-avatar span:not([hidden]){
+  display:grid!important;place-items:center;font:600 23px Georgia,serif!important;
+ }
+ body>aside .dashboard-profile-avatar span svg{width:65%!important;height:65%!important}
+ body>aside .dashboard-profile-avatar img:not([hidden]){display:block!important;object-fit:cover!important}
+ body>aside .dashboard-profile-avatar [hidden]{display:none!important}
+ body.glow-redesign>main{margin-top:0!important;padding-top:0!important}
+ body>aside #dashboardGreeting{
+  margin:0!important;white-space:pre-line!important;text-align:center!important;
+  font:600 17px/1.25 system-ui!important;overflow-wrap:anywhere!important;
+ }
+ body>aside #dashboardGreeting::first-line{font:italic bold 19px/1.35 Georgia,serif!important}
+ body>aside .glow-header-clock{
+  order:-2!important;display:grid!important;gap:2px!important;flex:none!important;
+  color:inherit!important;text-align:center!important;margin:0!important;
+ }
+ body>aside #digitalClock{font:400 16px/1.25 Georgia,serif!important;font-variant-numeric:tabular-nums!important}
+ body>aside #date{font:500 11px/1.35 system-ui!important;letter-spacing:.03em!important}
+ body:not(.rail-closed)>aside .dashboard-utility-bar button[aria-label="Sync"]{
+  display:grid!important;grid-template-columns:auto auto!important;justify-content:center!important;
+  align-content:center!important;gap:2px!important
+ }
+ body>aside .dashboard-utility-bar button[aria-label="Sync"] svg{width:16px!important;height:16px!important}
+ body>aside .dashboard-utility-bar #appSyncIndicator{
+  grid-column:1/-1;max-width:57px;justify-self:center;
+  display:block!important;font:600 10px/1.1 system-ui!important;white-space:normal!important;
+  letter-spacing:normal!important;color:inherit!important;margin:0!important
+ }
+ body.rail-closed>aside :is(.glow-header-clock,#appSyncIndicator){display:none!important}
+ body>aside #nav :is(button.active,[aria-current=page]){filter:brightness(.87)!important}
+ body>aside #nav :is(button,summary):hover{filter:brightness(1.04)!important}
+ body>aside #nav :is(button.active,[aria-current=page]):hover{filter:brightness(.97)!important}
+}
